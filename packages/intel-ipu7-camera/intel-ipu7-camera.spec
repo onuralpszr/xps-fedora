@@ -13,7 +13,7 @@
 
 Name:           intel-ipu7-camera
 Version:        1.0.6
-Release:        8.dellptl%{?dist}
+Release:        9.dellptl%{?dist}
 Summary:        Intel IPU7 MIPI camera stack (OV08X40 + hardware ISP)
 License:        GPL-2.0-or-later AND Apache-2.0 AND LGPL-2.1-or-later AND LicenseRef-Intel-Proprietary
 URL:            https://github.com/intel/ipu7-camera-hal
@@ -240,6 +240,11 @@ systemctl daemon-reload || :
 %{_prefix}/lib/systemd/system-sleep/ipu7-camera
 
 %changelog
+* Tue Dec 29 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 1.0.6-9.dellptl
+- Do not start v4l2-relayd@ipu7 when camera-init failed or v4l2loopback is
+  missing, and stop it after five quick failures, so a broken camera no
+  longer restarts WirePlumber every few seconds and cuts the sound
+
 * Mon Nov 02 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 1.0.6-8.dellptl
 - Update ipu7-camera-hal to 30ad691 and ipu7-camera-bins to 0525cdf
   (Intel IPU7 release of 2026-09-26, new OV08X40_KAFE799 graph)

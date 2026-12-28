@@ -6,9 +6,14 @@ Wants=modprobe@v4l2loopback.service
 Before=gazed.service
 # Started by 70-dell-xps-ptl-ir-relay.rules when hm1092 binds to the sensor
 ConditionPathExists=/sys/bus/i2c/drivers/hm1092/i2c-HIMX1092:00
+# Give up after a few quick failures (no v4l2loopback on a new kernel whose
+# akmods did not build, for example) instead of restarting forever
+StartLimitIntervalSec=120
+StartLimitBurst=5
 
 [Service]
 Type=simple
+ExecCondition=/usr/bin/test -e /dev/v4l2loopback
 # The loopback node only exists while the relay runs
 ExecStartPre=-/usr/bin/v4l2loopback-ctl delete /dev/video42
 ExecStartPre=/usr/bin/v4l2loopback-ctl add -n "Dell IR Camera" -x 1 -w 648 -h 368 /dev/video42
@@ -16,7 +21,7 @@ ExecStart=/usr/libexec/dell-xps-ptl/ir-relay /dev/video42
 ExecStopPost=-/usr/bin/v4l2loopback-ctl delete /dev/video42
 ExecStopPost=-/bin/sh -c 'echo 0 > "/sys/class/leds/HIMX1092_00::ir_flood_led/brightness"'
 Restart=on-failure
-RestartSec=2
+RestartSec=5
 ProtectHome=yes
 PrivateTmp=yes
 NoNewPrivileges=yes

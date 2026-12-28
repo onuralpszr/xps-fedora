@@ -15,7 +15,7 @@
 
 Name:           dell-xps-ptl-config
 Version:        1.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Fedora configuration for Dell XPS on Intel Panther Lake
 License:        MIT
 URL:            https://github.com/onuralpszr/xps-fedora
@@ -154,6 +154,10 @@ fi
 %{_bindir}/dell-xps-ptl-camera-tuning
 
 %changelog
+* Tue Dec 29 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 1.8-2
+- Do not start the IR relay without /dev/v4l2loopback and stop it after five
+  quick failures instead of restarting it forever
+
 * Mon Nov 02 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 1.8-1
 - Add dell-xps-ptl-camera-tuning: reads the camera module EEPROM while it
   streams and installs Dell's tuning for that module (from Dell's YMY0G

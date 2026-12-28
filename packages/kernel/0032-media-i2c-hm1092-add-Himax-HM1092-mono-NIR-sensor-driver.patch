@@ -184,9 +184,9 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 index 5e11dd741d9f..4d9a4991ca2b 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -11652,6 +11652,13 @@ L:	linux-kernel@vger.kernel.org
- S:	Maintained
- F:	drivers/misc/hisi_hikey_usb.c
+@@ -11741,6 +11741,13 @@ W:	http://www.highpoint-tech.com
+ F:	Documentation/scsi/hptiop.rst
+ F:	drivers/scsi/hptiop.c
  
 +HIMAX HM1092 SENSOR DRIVER
 +M:	Ramshouriesh R <rshouriesh@gmail.com>

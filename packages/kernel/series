@@ -1,26 +1,21 @@
 # Patches applied on top of Fedora's kernel, in this order.
 # Lines starting with # are comments; 0028, 0034 and 0040 are kept but no longer applied.
+# 0035, 0036 and 0039 were dropped in 7.3.11-300.1: they are in mainline 7.3.
 
 # Dell XPS 16 / Panther Lake display fixes (from omarchy linux-ptl)
 0020-drm-i915-alpm-limit-pr-alpm-to-panel-replay.patch
 0029-drm-edid-populate-monitor-range-from-displayid-adaptive-sync.patch
 
 # Himax HM1092 IR camera (driver: v6 on linux-media; ACPI and 19.2 MHz: Jake
-# Steinman on linux-media 2026-10-10; probe deferral: ours; ipu-bridge: mainline 7.3)
+# Steinman on linux-media 2026-10-10; probe deferral: ours)
 0031-media-dt-bindings-Add-Himax-HM1092-NIR-sensor.patch
 0032-media-i2c-hm1092-add-Himax-HM1092-mono-NIR-sensor-driver.patch
 0033-media-i2c-hm1092-Add-ACPI-enumeration-and-the-19.2-MHz-configuration.patch
 0038-media-i2c-hm1092-Defer-probe-until-the-fwnode-endpoint-exists.patch
-0039-media-ipu-bridge-Add-Himax-HM1092-IR-sensor.patch
 
 # 0034 (ALPM fast wake quirk for the LG 00:22:b9 panel) is kept but no longer
 # applied: its author withdrew it on intel-gfx on 2026-09-23, since setting
 # fast wake above IO wake stops PSR2 selective updates
-
-# Panther Lake display fixes from mainline 7.3 (also in omarchy linux-omarchy);
-# the VRR DC balance one (0037) is in Fedora's 7.2.10
-0035-drm-i915-display-Ensure-a-non-zero-safe-window-from-PTL-onwards.patch
-0036-drm-i915-dsb-shift-delayed-vblank-DSL-wait-start-by-one-scanline.patch
 
 # 0040 (revert of the sof_sdw OT25 DAI switch, the 7.2.11 no-sound regression)
 # is kept but no longer applied: the codec side it was missing (upstream

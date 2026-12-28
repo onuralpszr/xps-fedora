@@ -1,6 +1,6 @@
 # Fedora kernel this package is built on, and our release on top of it.
 # scripts/upstream-watch.sh updates the first two lines when Fedora ships a
 # new f45 kernel; bump local_release by hand when the patches change.
-fedora_ref=522180e
-fedora_nvr=kernel-7.2.15-300
+fedora_ref=63d1933
+fedora_nvr=kernel-7.3.11-300
 local_release=1
